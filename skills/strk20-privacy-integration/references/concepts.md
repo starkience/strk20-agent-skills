@@ -37,6 +37,8 @@ Never let a plan imply more privacy than the route actually delivers.
 
 Practical consequence for UX planning: a dapp cannot read a user's shielded balances itself (it has no viewing key). Design UI around actions the wallet performs, and verify against the current WalletAccount guide / Wallet API spec what state, if any, the wallet exposes to dapps.
 
+**Least privilege — request only what the flow uses.** A dapp must invoke only the STRK20 actions its flow actually needs (e.g. `transfer`, `deposit`) and must **never read balances or probe keys just to feature-detect**. Balance/asset reads (`strk20Balances`) trigger a user consent prompt; using one to check "does this wallet support STRK20?" asks the user to share data the app has no reason to see. Detect capability with a version query (`supportedWalletApi`/`supportedSpecs`) instead. Only reach for `strk20Balances` when showing the user their own shielded balance is a deliberate, planned feature — and say so in the plan.
+
 ## Screening and compliance — mandatory wording
 
 - **Protocol-enforced screening**: deposit screening is part of the pool flow. From protocol version v0.14.3, screening enforcement moves onchain, so deposits require screening approval regardless of prover route. **Self-hosted proving does not bypass deposit screening.** Never present any route, self-hosting included, as a screening workaround.
