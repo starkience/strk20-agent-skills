@@ -56,7 +56,7 @@ From the repo scan, identify and name:
 ## Integration gotchas (verified 2026-07-13 against `starknet@10.4.0` + get-starknet 6.0.2)
 
 - Import the wallet type from the subpath: `import type { WalletWithStarknetFeatures } from "@starknet-io/get-starknet-wallet-standard/features"` — the package root declares it locally but does not export it (TS2459).
-- The wallet-standard feature version (`starknet:walletApi` → `"1.0.0"`) does **not** flag STRK20 support. Detect capability at runtime: probe a read-only call (`strk20Balances([])` in try/catch) or check `wallet_supportedSpecs`.
+- The wallet-standard feature version (`starknet:walletApi` → `"1.0.0"`) does **not** flag STRK20 support. **Detect capability with a version query, never a data call:** use `walletV6.supportedWalletApi(wallet)` (or `supportedSpecs`) and treat wallet-API `>= 0.10` as STRK20-capable. **Do not probe `strk20Balances([])` to feature-detect** — it is a balance-reading method, so wallets gate it behind a user consent prompt for balance access the app does not need. Feature-detection must read no user data (least privilege — see `references/concepts.md`).
 - `strk20InvokeTransaction(actions)` takes an **array** of actions — several private transfers batch into one wallet request (multicall-style settlements work).
 
 ## Gotchas for the plan
