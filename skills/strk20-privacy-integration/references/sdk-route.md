@@ -40,6 +40,11 @@ Private sub-accounts are the upcoming path for acting through real Starknet acco
 
 Planned flow: wallet shields funds into the pool → a sub-account anonymizer creates and directs sub-accounts → each sub-account interacts with dapps like a normal account → funds return to the pool, shielded again.
 
-**Status**: coming soon. The contract work is visible in the public monorepo (`packages/sub_account_anonymizer`), but wallet support, SDK support, and an additional Privacy Wallet API call are still on the way before builder-facing integration opens. There is nothing for builders to ship yet.
+**Status** (verified against the monorepo 2026-07-27 — this moved recently, re-check it):
 
-**What a plan does with Branch D**: scope and track. Identify which of the team's flows want unlinkable accounts (e.g. private collateral positions, private staking), note them as sub-account candidates with an entry criterion ("when sub-accounts become available to builders"), and route everything buildable today through Branches A–C. Do not name specific partner protocols as launch examples.
+- **SDK route: buildable, on a release candidate.** `@starkware-libs/starknet-privacy-sdk@0.14.3-rc.4` ships `transfers.build().subaccounts(dappName)` returning a `SubAccountsBuilder`, whose `invoke(nonce, { calls, collectPolicy })` queues a `ComputeAndInvoke` against the sub-account anonymizer. `SubAccountAnonymizerABI` is exported from the package entry point. It needs the new `subAccountAnonymizerAddress` field in the `createPrivateTransfers` config — calling `subaccounts(...)` without it throws. Note `identify()` and `deployed()` are declared but **not yet implemented**, and this is an RC: fine for a team that controls its own accounts and can track the API, not something to promise an end-user product on.
+- **Wallet API route: still nothing.** Neither `@starknet-io/types-js@0.10.3` nor starknet.js exposes a sub-account method, so a dapp that relies on the user's wallet still cannot do this. The extra Wallet API call is still on the way.
+
+The split matters when routing: a wallet/infra team on the SDK can start; a normal dapp cannot.
+
+**What a plan does with Branch D**: depends which side of that split the team is on. A team already on the SDK route, holding its own keys, can prototype sub-accounts today against the RC — say plainly that it is an RC with unimplemented builder methods. A dapp on the Wallet API route still scopes and tracks: identify which flows want unlinkable accounts (private collateral positions, private staking), note them as candidates with an entry criterion ("when the Wallet API exposes sub-accounts"), and route everything buildable today through Branches A–C. Do not name specific partner protocols as launch examples.

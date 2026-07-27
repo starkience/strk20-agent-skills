@@ -11,7 +11,9 @@ Single source of truth for the plan's Links section. Statuses as of the July 8, 
 | STRK20 pool contract (mainnet, canonical) | https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a | The pool everything integrates with |
 | Whitepaper | https://eprint.iacr.org/2026/474 | Protocol design |
 | **Privacy SDK monorepo** (Apache 2.0, public) | https://github.com/starkware-libs/starknet-privacy | Open-sourced Jul 8, 2026. **Quickstart: https://github.com/starkware-libs/starknet-privacy/blob/main/sdk/README.md** — the repo's own README supersedes any expectations in this skill |
-| Privacy SDK package | `@starkware-libs/starknet-privacy-sdk` | GitHub npm registry (not npmjs); **Node ≥ 24** required (verified from `sdk/package.json`) |
+| Privacy SDK package | `@starkware-libs/starknet-privacy-sdk` | GitHub npm registry (not npmjs); **Node ≥ 24** required. Version `0.14.3-rc.4` in the monorepo as of 2026-07-27 |
+| Privacy SDK signers subpath | `@starkware-libs/starknet-privacy-sdk/signers` | `Snip12CallSetSigner` + `Eip712CallSetSigner` — authorize pool invocations with legacy Starknet wallets or EVM (`Eth712Account`) wallets. SDK core stays signer-agnostic |
+| **Privacy client package** (new) | `@starkware-libs/starknet-privacy-client` | v0.1.0, scaffolded Jul 2026: a `PrivacyWallet` seam over the wallet-type zoo plus an injectable Paymaster port with an **AvnuPaymaster** adapter. Early — check the monorepo before planning around it |
 | Anonymizer reference examples | `packages/ekubo_swap_anonymizer`, `packages/vesu_lending_anonymizer` in the monorepo | Verified paths. Ekubo single-hop swap; Vesu lending deposit/withdraw. Skeletons to adapt, not drop-in templates — the team owns review + audit. (`packages/sub_account_anonymizer` also exists, but sub-accounts are not builder-ready — see coming soon) |
 | starknet.js **v10.4.0** | https://github.com/starknet-io/starknet.js/releases/tag/v10.4.0 | Ships `WalletAccountV6` with STRK20 actions. STRK20-era releases are on the npm `next` tag (`latest` is still 10.0.x; `next` is 10.5.2 as of 2026-07-27) — later 10.5.x adds nothing STRK20-related, so pin ≥ 10.4.0 explicitly |
 | WalletAccount guide (STRK20 with get-starknet v6) | https://starknet-js.com/docs/next/guides/account/walletAccount/#with-get-starknet-v6 | **Fetch this for the current API before writing code** |
@@ -28,7 +30,7 @@ Single source of truth for the plan's Links section. Statuses as of the July 8, 
 
 | What | Expected | Check |
 |---|---|---|
-| Private sub-accounts | Wallet + SDK + extra Wallet API call still required. Re-checked 2026-07-27: `packages/sub_account_anonymizer` is in the monorepo, but neither `@starknet-io/types-js@0.10.3` nor starknet.js exposes any sub-account method — still nothing to build against | Track announcements |
+| Private sub-accounts — **Wallet API route only** | Re-checked 2026-07-27: the **SDK** now ships a sub-account API (`subaccounts(dappName).invoke`) in `0.14.3-rc.4`, so SDK-route teams can start — see `references/sdk-route.md`. What remains missing is the **Wallet API** call, so dapps relying on the user's wallet still cannot use them: neither `types-js@0.10.3` nor starknet.js exposes a sub-account method | Track announcements |
 | Xverse dapp-facing Wallet API | In progress (as of mid-July 2026) | Re-check status |
 
 ## strk20-by-example.org deep links
