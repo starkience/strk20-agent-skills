@@ -30,7 +30,7 @@ Scope: Starknet apps.
 
 ## Status
 
-**v1.0.1** — Ask & Plan & Execute. Statuses as of mid-July 2026, post the July 8, 2026 open-source launch. The [Privacy SDK monorepo](https://github.com/starkware-libs/starknet-privacy) is public (Apache 2.0) and the skill treats it as an official resource — quickstart at [`sdk/README.md`](https://github.com/starkware-libs/starknet-privacy/blob/main/sdk/README.md), verified anonymizer reference packages (`packages/ekubo_swap_anonymizer`, `packages/vesu_lending_anonymizer`). The skill still instructs agents to re-verify fast-moving items (wallet readiness, npm versions, repo paths) before finalizing a plan.
+**v1.1.0** — Ask & Plan & Execute. Statuses last re-verified **2026-07-27** (run `python3 scripts/check_freshness.py` to re-check pins, monorepo paths, spec version and links in one command). The [Privacy SDK monorepo](https://github.com/starkware-libs/starknet-privacy) is public (Apache 2.0) and the skill treats it as an official resource — quickstart at [`sdk/README.md`](https://github.com/starkware-libs/starknet-privacy/blob/main/sdk/README.md), verified anonymizer reference packages (`packages/ekubo_swap_anonymizer`, `packages/vesu_lending_anonymizer`). The skill still instructs agents to re-verify fast-moving items (wallet readiness, npm versions, repo paths) before finalizing a plan.
 
 ## Security & trust
 
@@ -43,10 +43,12 @@ Skills run with your agent's permissions, so here is what this skill guarantees 
 
 ## Maintainer
 
-[@starkience](https://github.com/starkience). Statuses are re-verified on the standing refresh triggers: Xverse dapp-facing Wallet API ships, sub-accounts go builder-facing, `starknet` / get-starknet version or dist-tag changes.
+[@starkience](https://github.com/starkience). Statuses are re-verified on the standing refresh triggers: Xverse dapp-facing Wallet API ships, sub-accounts go builder-facing, `starknet` / get-starknet version or dist-tag changes. The sub-account trigger fired in v1.1.0 — the SDK half shipped while the Wallet API half did not, so check both sides of a route before flipping a status. `scripts/check_freshness.py` covers the mechanical half; capabilities that land underneath unchanged paths show up in the monorepo's `sdk/CHANGELOG.md`.
 
 ## Changelog
 
+- **v1.1.0** (2026-07-27) — lessons folded back from a real end-to-end integration (mainnet dapp: shield → wait → private swap → private tip). Check for a **first-party private path before routing anyone to an anonymizer** — AVNU ships private swaps, so that flow needs no Cairo at all. New execute-phase gotchas: a deposit is two transactions (the `approve` prompt reads as a duplicate bug), notes mature ~10 blocks, the flat pool fee is large enough to drive UX (read it from `get_fee_amount`, reserve it in "MAX"), `waitForTransaction` needs a ceiling on paymaster-relayed hashes, and addresses need normalizing before comparison. Two privacy properties every plan should state: open notes carry **public amounts**, and bundling a deposit with the transfer it funds correlates them. **Sub-accounts corrected** — the SDK route is buildable on `0.14.3-rc.4` (`subaccounts(dappName).invoke`) while the Wallet API still exposes nothing, so the two routes now carry different statuses. New `scripts/check_freshness.py` verifies npm pins, monorepo paths, spec version and link liveness in one command.
+- **v1.0.2** (2026-07-24) — capability detection uses a version query (`walletV6.supportedWalletApi`) instead of probing `strk20Balances([])`, which made apps prompt users to disclose balances the integration never needed; least-privilege rule added to `references/concepts.md`.
 - **v1.0.1** (2026-07-15) — agents now read strk20-by-example.org via its raw-Markdown mirrors (`<route>.md`, `/llms.txt`); chat links for humans stay the rendered routes.
 - **v1.0.0** (2026-07-13) — official release: Apache-2.0 license, Security & trust section, named maintainer, internal launch checklist removed.
 - **v0.3.3** (2026-07-13) — output/tone constraints promoted to highest-priority rule; verified integration gotchas from a full simulated run (type-import subpath, runtime STRK20 capability probe, action batching, wallet-mediated `strk20Balances` reads).
