@@ -85,6 +85,8 @@ The split is absolute and follows one rule: **a dapp must never touch the user's
 
 Mixed cases are normal: a DeFi protocol is usually Wallet API for user flows **plus** an anonymizer contract for protocol actions, and may use the SDK only in dev/test where the team controls the account.
 
+**Before routing anyone to an anonymizer contract, check whether the protocol they are integrating already ships a private path** — several now do, and a first-party integration removes the contract, the audit and the deployment from the plan entirely. `references/anonymizer-route.md` opens with how to check.
+
 Read the matching reference file(s) before writing the plan. `references/links.md` has every link and pinned version.
 
 ## Step 4 — Plan

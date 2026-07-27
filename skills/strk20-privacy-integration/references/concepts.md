@@ -31,6 +31,30 @@ A paymaster can decouple the submitting address from the transaction. Additional
 
 Never let a plan imply more privacy than the route actually delivers.
 
+## Open notes carry public amounts
+
+Most notes encrypt their amount. An **open note** does not: it exists for flows
+where the amount is only known once a contract has run on-chain — a swap's output,
+say — so it carries the filled amount in plaintext. The owner still stays hidden.
+
+This changes what a flow leaks, and the choice is worth stating in a plan.
+Crediting a DeFi output straight into the recipient's note is atomic and cheap,
+but the amount they received is public. Landing it in the user's own note and then
+sending an encrypted transfer costs an extra operation and hides the amount.
+
+## Composition leaks: don't bundle a deposit with the transfer it funds
+
+Deposits are public — the ERC-20 leg names the depositor. Bundling a deposit and a
+private transfer into one transaction therefore publishes "this address put in X"
+right alongside the transfer it paid for, and an observer correlates them
+trivially. The recipient stays hidden; the sender and the amount do not.
+
+Shielding as its own earlier transaction breaks that link, because the later
+transfer carries no public leg at all. It costs an extra pool fee and a maturity
+wait, and it is the difference between a flow that looks private and one that is.
+A plan may still bundle them for UX reasons — but say plainly what that costs, so
+the team is choosing rather than assuming.
+
 ## The golden rule
 
 **A dapp must never touch the user's viewing key.** The Privacy SDK expects the viewing key (a secret) in the clear, and a wallet will never provide it. The wallet holds keys, runs the SDK internally, manages notes, and does the proving. The dapp only *asks* the wallet to act, via starknet.js. Everything in the route table follows from this rule. If a plan step would require the dapp to see keys, notes, balances-by-key, or proofs, the route is wrong.

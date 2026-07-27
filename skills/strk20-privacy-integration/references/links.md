@@ -16,6 +16,7 @@ Single source of truth for the plan's Links section. Statuses as of mid-July 202
 | get-starknet **v6.0.2** | https://github.com/starknet-io/get-starknet | Install explicitly (npm `next` tag): `@starknet-io/get-starknet-discovery@6.0.2`, `@starknet-io/get-starknet-wallet-standard@6.0.2` |
 | types-js **v0.10.3** | https://www.npmjs.com/package/@starknet-io/types-js/v/0.10.3 | Type definitions matching the Wallet API spec |
 | Privacy Wallet API spec **v0.10.3** | https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.3 | Wallet-facing; dapps don't implement it |
+| **AVNU private swaps** (first-party) | https://docs.avnu.fi/docs/privacy | Shipped: `@avnu/avnu-sdk >= 4.2.0` exposes `executePrivateSwap` + `createStrk20WalletProver`; AVNU's executor is deployed and their paymaster relays. A dapp needing private swaps needs **no anonymizer contract of its own**. Requires a STRK20-capable wallet (wallet API >= 0.10.3) and the sell token already shielded |
 | Wallet test dapp | https://starknet-wallet-account.vercel.app/ | Sanity-check wallet interactions |
 | Prover Crate (open source) | https://github.com/starkware-libs/sequencer/tree/main/crates/starknet_transaction_prover | Self-hosted proving for advanced setups; subject to onchain screening like every route |
 | Ready extension | — | Current privacy-enabled wallet to test against |
