@@ -6,7 +6,7 @@ You enter this file only after the developer has approved `STRK20_INTEGRATION_PL
 
 1. **Re-verify before building.**
    - Fetch the WalletAccount guide (URL in `references/links.md`) for the current API — never guess method names.
-   - Check pins: `npm view starknet dist-tags`, `npm view @starknet-io/get-starknet-discovery dist-tags` — do the plan's versions still hold?
+   - Check pins with the bundled script — `python3 scripts/check_freshness.py --quick` — rather than running `npm view` by hand; it covers every pin the skill names plus the monorepo paths, and tells you what moved.
    - If the phase touches the SDK or anonymizer examples: confirm the monorepo paths still exist (https://github.com/starkware-libs/starknet-privacy).
    - If anything drifted, update the plan's §4 Prerequisites first and tell the developer.
 2. **Make the changes** exactly as scoped for this phase. Follow the repo's conventions: its package manager, module style, state management, error handling, and test layout. Don't refactor unrelated code.

@@ -85,6 +85,8 @@ The split is absolute and follows one rule: **a dapp must never touch the user's
 
 Mixed cases are normal: a DeFi protocol is usually Wallet API for user flows **plus** an anonymizer contract for protocol actions, and may use the SDK only in dev/test where the team controls the account.
 
+**Before routing anyone to an anonymizer contract, check whether the protocol they are integrating already ships a private path** — several now do, and a first-party integration removes the contract, the audit and the deployment from the plan entirely. `references/anonymizer-route.md` opens with how to check.
+
 Read the matching reference file(s) before writing the plan. `references/links.md` has every link and pinned version.
 
 ## Step 4 — Plan
@@ -119,7 +121,13 @@ Read `references/execute.md` before the first phase — it holds the full loop, 
 
 ## Accuracy rules (mandatory — plans are public-facing copy)
 
-- **Statuses drift.** This skill's statuses are as of mid-July 2026 (post the Jul 8, 2026 open-source launch — `github.com/starkware-libs/starknet-privacy` is public and is an official resource; its `sdk/README.md` quickstart supersedes anything this skill says about SDK setup). Before finalizing a plan, verify what you can: check npm for current `starknet` / get-starknet versions and dist-tags, and confirm the monorepo package paths you cite still exist.
+- **Statuses drift.** This skill's statuses are as of the Jul 8, 2026 open-source launch (`github.com/starkware-libs/starknet-privacy` is public and is an official resource; its `sdk/README.md` quickstart supersedes anything this skill says about SDK setup). Before finalizing a plan, run the bundled check rather than re-deriving it:
+
+  ```sh
+  python3 scripts/check_freshness.py        # add --quick to skip URL checks
+  ```
+
+  It verifies the npm pins, the monorepo package paths (including the ones the skill says should *not* exist), and the wallet-API spec version, and prints what moved. A clean run only proves paths and versions, though — **capabilities change underneath stable paths**. When the plan depends on something this skill calls "coming soon", also skim `sdk/CHANGELOG.md` in the monorepo, because that is where a feature landing shows up first. Sub-accounts shipped an SDK API this way while the skill still described them as unbuildable.
 - **Don't invent API details.** When sketching integration code, fetch the WalletAccount guide (URL in `references/links.md`) for the current API rather than guessing method names.
 - **Selective disclosure**: the pool supports disclosing the information needed to respond to a legitimate regulatory request without exposing unrelated users. Never frame this as automatic compliance, regulator approval, or endorsement.
 - **Screening**: deposit screening is enforced onchain by the protocol (from v0.14.3). Self-hosted proving does **not** bypass it. Never present any route as a screening workaround.

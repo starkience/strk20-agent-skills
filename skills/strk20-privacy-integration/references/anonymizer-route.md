@@ -2,6 +2,30 @@
 
 App-specific helper contracts that make private DeFi flows work. If the privacy goal involves protocol actions — lend, stake, LP, vault deposit/withdraw, escrow — the Wallet API alone is not enough. **DeFi almost always needs both**: the Privacy Wallet API (to reach the user's wallet) *and* an app-specific anonymizer contract (to do the protocol action). Never present private DeFi as zero-code pool composability.
 
+## Before you build one: check whether the protocol already ships a private path
+
+Writing an anonymizer is the most expensive route in this skill — it is Cairo the
+team owns, audits, deploys and maintains. Spend twenty minutes checking whether
+someone has already done that work before committing to it.
+
+The privacy stack is moving quickly and protocols are shipping first-party private
+integrations. AVNU, for example, ships **private swaps** end to end
+(`@avnu/avnu-sdk >= 4.2.0`, https://docs.avnu.fi/docs/privacy): their executor is
+deployed, their SDK composes the `privacy_invoke` flow, and the user's wallet does
+the proving — so a dapp that needs "swap privately" needs **no Cairo at all**.
+
+Check in this order:
+1. The protocol's own docs for a privacy section. If they publish `llms.txt`,
+   fetch that first — it indexes every page and beats crawling the site.
+2. Their SDK's exports for privacy-shaped names (`private`, `shielded`, `strk20`).
+3. The reference packages in the SDK monorepo — where you land if nothing exists.
+
+If a first-party integration exists, plan on it: the team skips the contract, the
+audit and the deployment, and inherits maintenance from the protocol. Only fall
+through to writing your own when the action genuinely has no private path, and say
+so explicitly in the plan so the team understands why they are taking on a
+contract.
+
 ## The model
 
 The pool calls the anonymizer contract **atomically** as part of the user's transaction, through one mandatory entrypoint: **`privacy_invoke`**. The flow:
