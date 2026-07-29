@@ -6,7 +6,7 @@ The standard route for any dapp that relies on the user's wallet. The dapp asks 
 
 ```
 your dapp
-  └─ get-starknet v6.0.2          (wallet discovery + connection)
+  └─ get-starknet v6.0.3          (wallet discovery + connection)
       └─ starknet.js v10.4.0      (WalletAccountV6 — adds STRK20 actions)
           └─ Privacy Wallet API   (spec v0.10.3 — dapp↔wallet plumbing; you don't implement it)
               └─ privacy-enabled wallet (runs the Privacy SDK internally)
@@ -31,8 +31,8 @@ What the dapp **cannot** do: hold the viewing key, manage notes, or generate pro
 1. **Install pinned versions** (v6.x is on the npm `next` tag — explicit versions or you get the wrong major):
 
    ```sh
-   npm install @starknet-io/get-starknet-discovery@6.0.2 \
-               @starknet-io/get-starknet-wallet-standard@6.0.2 \
+   npm install @starknet-io/get-starknet-discovery@6.0.3 \
+               @starknet-io/get-starknet-wallet-standard@6.0.3 \
                @starknet-io/types-js@0.10.3 \
                starknet@10.4.0
    ```
@@ -53,7 +53,7 @@ From the repo scan, identify and name:
 - The **transaction layer** (where the app builds and sends calls — `WalletAccountV6` actions land here).
 - The **UI surfaces** that gain shield/unshield/private-send affordances, plus honest labeling of what's private vs public per `references/concepts.md`.
 
-## Integration gotchas (verified 2026-07-13 against `starknet@10.4.0` + get-starknet 6.0.2)
+## Integration gotchas (verified 2026-07-13 against `starknet@10.4.0` + get-starknet 6.0.3)
 
 - Import the wallet type from the subpath: `import type { WalletWithStarknetFeatures } from "@starknet-io/get-starknet-wallet-standard/features"` — the package root declares it locally but does not export it (TS2459).
 - The wallet-standard feature version (`starknet:walletApi` → `"1.0.0"`) does **not** flag STRK20 support. **Detect capability with a version query, never a data call:** use `walletV6.supportedWalletApi(wallet)` (or `supportedSpecs`) and treat wallet-API `>= 0.10` as STRK20-capable. **Do not probe `strk20Balances([])` to feature-detect** — it is a balance-reading method, so wallets gate it behind a user consent prompt for balance access the app does not need. Feature-detection must read no user data (least privilege — see `references/concepts.md`).

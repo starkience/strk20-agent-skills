@@ -39,8 +39,8 @@ TIMEOUT = 20
 # only worth noting; "exact" means it names one version and any move needs review.
 NPM_PINS = {
     "starknet": ("next", "10.4.0", "floor"),
-    "@starknet-io/get-starknet-discovery": ("next", "6.0.2", "exact"),
-    "@starknet-io/get-starknet-wallet-standard": ("next", "6.0.2", "exact"),
+    "@starknet-io/get-starknet-discovery": ("next", "6.0.3", "exact"),
+    "@starknet-io/get-starknet-wallet-standard": ("next", "6.0.3", "exact"),
     "@starknet-io/types-js": ("latest", "0.10.3", "exact"),
     "@avnu/avnu-sdk": ("latest", "4.2.0", "exact"),
 }

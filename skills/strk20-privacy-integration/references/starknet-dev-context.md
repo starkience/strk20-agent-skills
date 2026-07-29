@@ -7,7 +7,7 @@ STRK20 integration lands inside a normal Starknet project. Use this map to recog
 | Look for | Tool | What it tells you |
 |---|---|---|
 | `package.json` → `starknet` | **starknet.js** — the canonical JS/TS SDK | The dapp's transaction layer. Note the version: STRK20 needs **v10.4.0+** (`WalletAccountV6`). |
-| `package.json` → `@starknet-io/get-starknet*` | **get-starknet** — wallet discovery/connection bridge | The connection layer. STRK20 needs **v6.0.2** (npm `next` tag). |
+| `package.json` → `@starknet-io/get-starknet*` | **get-starknet** — wallet discovery/connection bridge | The connection layer. STRK20 needs **v6.0.3** (npm `next` tag). |
 | `package.json` → `@starknet-react/core`, `starknet-react` | **Starknet React** — React hooks over starknet.js | Connection + tx flows live in hooks/providers. Plug-in point is the provider/account layer; check which starknet.js version it pins and whether it surfaces a `WalletAccountV6`-compatible account. |
 | `package.json` → `starknetkit` | **Starknetkit** — wallet connection kit (built on starknet.js) | Same as above: the kit owns connection; verify it can hand the app a v6-style wallet account before assuming the recipe drops in. |
 | `package.json` → `starkzap` / `starkzap-native` | **Starkzap** — high-level TS SDK suite (wallets, tokens, DeFi: staking, swaps, lending, bridging) | A convenience layer above starknet.js. As of this writing its docs do **not** list STRK20 support — the STRK20 route still goes through starknet.js `WalletAccountV6` alongside it. Check current Starkzap docs (https://docs.starknet.io/build/starkzap/overview) before planning around it. |
@@ -27,7 +27,7 @@ Also worth noting in the snapshot if seen: Walnut (tx debugging), Cairo Profiler
 
 ## How the stack maps to the integration
 
-- **Frontend with get-starknet/starknet-react/starknetkit** → Branch C (Wallet API via starknet.js). Plug-in points: the wallet-connect module (upgrade to get-starknet v6.0.2 explicit versions) and the transaction layer (starknet.js v10.4.0 `WalletAccountV6`).
+- **Frontend with get-starknet/starknet-react/starknetkit** → Branch C (Wallet API via starknet.js). Plug-in points: the wallet-connect module (upgrade to get-starknet v6.0.3 explicit versions) and the transaction layer (starknet.js v10.4.0 `WalletAccountV6`).
 - **Own Cairo contracts doing DeFi** → Branch B on top of Branch C. Their existing Scarb/Foundry toolchain is reused for the anonymizer contract.
 - **Backend holding keys (Python/Rust/Node services)** → Branch A candidate (Privacy SDK — public, TypeScript, Node ≥ 24). Ask whether it can store a viewing key safely before recommending.
 - **Embedded-wallet/AA products** → closest to Branch A; the SDK repo is public, so this route is open to teams that own their accounts and keys.
@@ -35,6 +35,6 @@ Also worth noting in the snapshot if seen: Walnut (tx debugging), Cairo Profiler
 
 ## Version compatibility warnings to put in plans
 
-- get-starknet **v6.x lives on the npm `next` tag** — `npm install` without an explicit version gets the older major. Always pin: `@starknet-io/get-starknet-discovery@6.0.2`, `@starknet-io/get-starknet-wallet-standard@6.0.2`, `@starknet-io/types-js@0.10.3`.
+- get-starknet **v6.x lives on the npm `next` tag** — `npm install` without an explicit version gets the older major. Always pin: `@starknet-io/get-starknet-discovery@6.0.3`, `@starknet-io/get-starknet-wallet-standard@6.0.3`, `@starknet-io/types-js@0.10.3`.
 - If the repo pins an older starknet.js (v5/v6/v7-era), upgrading to v10.4.0 is a real migration step — call it out as its own task, not a footnote.
 - Wrapper libraries (starknet-react, starknetkit, Starkzap) may lag starknet.js v10.4.0; verify their current compatibility on npm before promising a drop-in.

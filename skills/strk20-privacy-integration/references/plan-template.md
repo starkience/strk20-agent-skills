@@ -31,7 +31,7 @@ Generated <date> by the strk20-privacy-integration skill. Statuses below were cu
 ## 4. Prerequisites & versions
 
 - `starknet@10.4.0` <(upgrade from <current> — migration task, see Phase 1)>
-- `@starknet-io/get-starknet-discovery@6.0.2`, `@starknet-io/get-starknet-wallet-standard@6.0.2` (npm `next` tag — pin explicitly)
+- `@starknet-io/get-starknet-discovery@6.0.3`, `@starknet-io/get-starknet-wallet-standard@6.0.3` (npm `next` tag — pin explicitly)
 - `@starknet-io/types-js@0.10.3`
 - Test wallet: Ready extension
 - <Cairo toolchain versions if Branch B>
