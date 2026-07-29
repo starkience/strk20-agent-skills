@@ -34,9 +34,9 @@ Design questions the plan must still answer before the first line of SDK code: a
 
 At each phase handoff use the **SDK route** manual checklist in `references/execute.md` (env/key-custody check first — no secrets in the diff, ever). By-example pages to link: https://strk20-by-example.org/sdk/getting-started, https://strk20-by-example.org/sdk/setup-requirements, and the per-operation pages (`/sdk/register`, `/sdk/deposit`, `/sdk/transfer`, `/sdk/withdraw`, `/sdk/proving-config`, …) as each flow comes up.
 
-## Sub-accounts (Branch D) — coming soon
+## Sub-accounts (Branch D) — SDK ships, Wallet API pending
 
-Private sub-accounts are the upcoming path for acting through real Starknet accounts with **no public onchain link** to the user's main wallet or to each other. Intended result: everyday DeFi — borrowing, staking, swapping — with the user↔account link hidden, while the dapp action and amounts may still be public.
+Private sub-accounts are the path for acting through real Starknet accounts with **no public onchain link** to the user's main wallet or to each other — buildable on the SDK today, with the Wallet API route still ahead (see Status below). Intended result: everyday DeFi — borrowing, staking, swapping — with the user↔account link hidden, while the dapp action and amounts may still be public.
 
 Planned flow: wallet shields funds into the pool → a sub-account anonymizer creates and directs sub-accounts → each sub-account interacts with dapps like a normal account → funds return to the pool, shielded again.
 

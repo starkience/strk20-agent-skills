@@ -66,7 +66,7 @@ This is the heart of the skill. Rules:
 
 - DeFi answers → which specific actions, on their own contracts or someone else's protocol, and who would own/audit a helper contract.
 - Backend-managed accounts → can the service store secrets (a viewing key) safely? That gates the SDK route.
-- "Hide the user↔account link" → set expectations immediately: that is sub-accounts, which are coming soon — nothing to build against today (see Step 3).
+- "Hide the user↔account link" → that is sub-accounts: the SDK route is buildable now (`0.14.3-rc.4`) for teams that hold their own keys, but the Wallet API route is still pending, so a normal dapp relying on the user's wallet has nothing to build against yet (see Step 3).
 
 Stop asking as soon as the route is unambiguous. Do not proceed to the plan while the privacy goal is still vague — "add privacy" is not a goal; "hide who pays whom" is.
 
@@ -76,10 +76,10 @@ Stop asking as soon as the route is unambiguous. Do not proceed to the plan whil
 
 | Builder | Route | Status today | Reference |
 |---|---|---|---|
-| Normal dapp relying on the user's wallet | **Privacy Wallet API via starknet.js** — the dapp asks the user's privacy-enabled wallet to act; it never touches viewing keys | **Buildable now** (starknet.js v10.4.0 + get-starknet v6.0.2 + Ready extension) | `references/wallet-api-route.md` |
+| Normal dapp relying on the user's wallet | **Privacy Wallet API via starknet.js** — the dapp asks the user's privacy-enabled wallet to act; it never touches viewing keys | **Buildable now** (starknet.js v10.4.0 + get-starknet v6.0.3 + Ready extension) | `references/wallet-api-route.md` |
 | DeFi protocol / team with own contracts | **App-specific anonymizer contract + Privacy Wallet API** — shield/transfer/unshield/swap work through the Wallet API alone; protocol-specific actions need your own anonymizer contract | **Buildable now** — Wallet API part live, and public reference anonymizer examples to adapt (`packages/ekubo_swap_anonymizer`, `packages/vesu_lending_anonymizer` in the SDK monorepo); the production contract remains the team's own to build and audit | `references/anonymizer-route.md` |
 | Wallet / advanced integrator / backend with its own accounts and keys | **Privacy SDK direct** (TypeScript) — full control of registration, proving, discovery, note management | **Buildable now** — the SDK monorepo is public (Apache 2.0, open-sourced Jul 8, 2026): https://github.com/starkware-libs/starknet-privacy — quickstart in `sdk/README.md` | `references/sdk-route.md` |
-| Unlinkable accounts for DeFi (hide user↔account link) | **Private sub-accounts** | **Coming soon** — wallet, SDK, and an additional Wallet API call are on the way; nothing to build against yet, so scope and track | `references/sdk-route.md` (sub-accounts section) |
+| Unlinkable accounts for DeFi (hide user↔account link) | **Private sub-accounts** | **Split by route** — SDK route buildable now (`0.14.3-rc.4`); Wallet API route still pending, so dapps relying on the user's wallet have nothing to build against yet | `references/sdk-route.md` (sub-accounts section) |
 
 The split is absolute and follows one rule: **a dapp must never touch the user's viewing key.** The SDK requires the viewing key in the clear; wallets will never expose it. Anything that relies on a user's wallet therefore goes through starknet.js — the Privacy Wallet API is wallet-facing plumbing underneath, so pitch the route to the team as "use starknet.js," not "implement a wallet API". Only teams that own their accounts and can store viewing keys safely use the SDK directly.
 

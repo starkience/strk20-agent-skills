@@ -6,7 +6,7 @@ Drop it into the agent running in your project repo and ask it to "plan STRK20 p
 
 1. **Scans your repo** — detects your Starknet stack (starknet.js, get-starknet, starknet-react, Scarb/Cairo contracts, Starknet Foundry, backend SDKs) and finds the plug-in points.
 2. **Interviews you** — a short, adaptive set of questions (builder type, what exactly should be private, environment) instead of a generic questionnaire.
-3. **Picks your route** — Privacy Wallet API via starknet.js (most dapps, buildable now), anonymizer contract + Wallet API (DeFi protocols, reference examples public), Privacy SDK direct (wallets/backends with their own keys, buildable now — the [SDK monorepo](https://github.com/starkware-libs/starknet-privacy) is open source), or private sub-accounts (coming soon).
+3. **Picks your route** — Privacy Wallet API via starknet.js (most dapps, buildable now), anonymizer contract + Wallet API (DeFi protocols, reference examples public), Privacy SDK direct (wallets/backends with their own keys, buildable now — the [SDK monorepo](https://github.com/starkware-libs/starknet-privacy) is open source), or private sub-accounts (SDK route ships on `0.14.3-rc.4`; Wallet API route still pending).
 4. **Writes `STRK20_INTEGRATION_PLAN.md`** — phased, versioned, honest about what's hidden vs visible, naming your actual files.
 5. **Executes on your approval** — builds the plan phase by phase (app code only; anonymizer contracts remain your team's own code to write and audit), with headless checks per phase and a short manual wallet check handed to you at every phase boundary. Chat output links the relevant https://strk20-by-example.org/ pages throughout.
 
