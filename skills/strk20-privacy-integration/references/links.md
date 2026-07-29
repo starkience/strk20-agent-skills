@@ -2,7 +2,7 @@
 
 Single source of truth for the plan's Links section. Statuses as of the July 8, 2026 open-source launch of the Privacy SDK monorepo.
 
-**Last re-verified 2026-07-27** — every URL here resolves; npm pins below still hold; the monorepo package paths still exist (and `packages/escrow` is still absent); the "coming soon" rows below are still coming soon. Re-run that check before finalizing a plan: the monorepo is under active development (last push 2026-07-26), so treat anything here older than a couple of weeks as unverified.
+**Last re-verified 2026-07-29** — every URL here resolves; the monorepo package paths still exist (and `packages/escrow` is still absent). Two things changed on re-verification: the get-starknet pins moved to 6.0.3, and the sub-account row is no longer uniformly "coming soon" — its SDK route ships as of `0.14.3-rc.4` while the Wallet API route is still pending. Re-run that check before finalizing a plan: the monorepo is under active development, so treat anything here older than a couple of weeks as unverified.
 
 ## Live now
 
