@@ -17,7 +17,7 @@ Single source of truth for the plan's Links section. Statuses as of the July 8, 
 | Anonymizer reference examples | `packages/ekubo_swap_anonymizer`, `packages/vesu_lending_anonymizer` in the monorepo | Verified paths. Ekubo single-hop swap; Vesu lending deposit/withdraw. Skeletons to adapt, not drop-in templates — the team owns review + audit. (`packages/sub_account_anonymizer` also exists, but sub-accounts are not builder-ready — see coming soon) |
 | starknet.js **v10.4.0** | https://github.com/starknet-io/starknet.js/releases/tag/v10.4.0 | Ships `WalletAccountV6` with STRK20 actions. STRK20-era releases are on the npm `next` tag (`latest` is still 10.0.x; `next` is 10.5.2 as of 2026-07-27) — later 10.5.x adds nothing STRK20-related, so pin ≥ 10.4.0 explicitly |
 | WalletAccount guide (STRK20 with get-starknet v6) | https://starknet-js.com/docs/next/guides/account/walletAccount/#with-get-starknet-v6 | **Fetch this for the current API before writing code** |
-| get-starknet **v6.0.2** | https://github.com/starknet-io/get-starknet | Install explicitly (npm `next` tag): `@starknet-io/get-starknet-discovery@6.0.2`, `@starknet-io/get-starknet-wallet-standard@6.0.2` |
+| get-starknet **v6.0.3** | https://github.com/starknet-io/get-starknet | Install explicitly (npm `next` tag): `@starknet-io/get-starknet-discovery@6.0.3`, `@starknet-io/get-starknet-wallet-standard@6.0.3` |
 | types-js **v0.10.3** | https://www.npmjs.com/package/@starknet-io/types-js/v/0.10.3 | Type definitions matching the Wallet API spec |
 | Privacy Wallet API spec **v0.10.3** | https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.3 | Wallet-facing; dapps don't implement it. Latest stable — a v0.10.4-rc.0 exists but is a release candidate; capability checks should keep testing for >= 0.10.3 |
 | **AVNU private swaps** (first-party) | https://docs.avnu.fi/docs/privacy | Shipped: `@avnu/avnu-sdk >= 4.2.0` exposes `executePrivateSwap` + `createStrk20WalletProver`; AVNU's executor is deployed and their paymaster relays. A dapp needing private swaps needs **no anonymizer contract of its own**. Requires a STRK20-capable wallet (wallet API >= 0.10.3) and the sell token already shielded |
@@ -35,9 +35,9 @@ Single source of truth for the plan's Links section. Statuses as of the July 8, 
 
 ## strk20-by-example.org deep links
 
-https://strk20-by-example.org/ is the official by-example tutorial site. Whenever chat output to the developer discusses one of these topics, include the matching URL in the message (first mention per conversation stage; don't repeat on every mention). Routes verified against the site 2026-07-13.
+https://strk20-by-example.org/ is the official by-example tutorial site. Whenever chat output to the developer discusses one of these topics, include the matching URL in the message (first mention per conversation stage; don't repeat on every mention). Routes verified against the site 2026-07-13, except the two Wallet API rows below (`private-defi`, `avnu-private-swaps`), added and confirmed via the site's build output 2026-07-29.
 
-**Reading the site yourself:** the rendered routes are a JS app — fetching them returns an empty shell. When *you* need a page's content, append `.md` to any route below (e.g. `https://strk20-by-example.org/starknet-wallet-api/starknet-js.md`) for the raw-Markdown mirror; `https://strk20-by-example.org/llms.txt` indexes all pages and `/llms-full.txt` is the whole site in one fetch. Links you drop in chat stay the clean routes — those are for the human.
+**Reading the site yourself:** routes are prerendered and return full HTML, but the `.md` mirrors are cleaner to parse. When *you* need a page's content, append `.md` to any route below (e.g. `https://strk20-by-example.org/starknet-wallet-api/starknet-js.md`) for the raw-Markdown mirror; `https://strk20-by-example.org/llms.txt` indexes all pages and `/llms-full.txt` is the whole site in one fetch. Links you drop in chat stay the clean routes — those are for the human.
 
 | When you talk about… | Link |
 |---|---|
@@ -57,8 +57,10 @@ https://strk20-by-example.org/ is the official by-example tutorial site. Wheneve
 | Anonymizer anatomy / `privacy_invoke` (Branch B) | https://strk20-by-example.org/helpers/privacy-invoke |
 | Swap anonymizer example | https://strk20-by-example.org/helpers/swap-helper |
 | Lending/vault anonymizer example | https://strk20-by-example.org/helpers/vesu-lending-helper |
+| Private DeFi through the Wallet API (open notes + invoke) | https://strk20-by-example.org/starknet-wallet-api/private-defi |
+| Private swaps without an anonymizer (AVNU) | https://strk20-by-example.org/starknet-wallet-api/avnu-private-swaps |
 
-**Exclusion — do not cite:** `https://strk20-by-example.org/helpers/escrow`. The page references a `packages/escrow` that does not exist in the SDK monorepo (verified absent 2026-07-13). Re-check on future runs; lift this only when the repo actually ships an escrow package.
+**Caveat — `https://strk20-by-example.org/helpers/escrow`:** an unofficial worked example. The contract is not in the SDK monorepo and has no SDK helper functions. Cite it only as a pattern illustration, never as a shipped package.
 
 ## Support
 
