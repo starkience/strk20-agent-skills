@@ -49,6 +49,13 @@ Reference examples are **public** in the Privacy SDK monorepo (open-sourced Jul 
 - `packages/ekubo_swap_anonymizer` — **single-hop DEX swap** anonymizer (Ekubo), full-swap-only.
 - `packages/vesu_lending_anonymizer` — **ERC-4626/SNIP-22-style vault** anonymizer (Vesu lending, deposit/withdraw) — intentionally lean; treat it as a skeleton to adapt, not a drop-in template.
 
+A third public first-party pair lives outside the monorepo, in the **Privacy Bridge** (https://github.com/starkware-libs/privacy-bridge, Apache 2.0), under `packages/bridge-anonymizers`:
+
+- `OutboundAnonymizer` — pool → Circle CCTP burn, the way value leaves the pool for an EVM chain.
+- `InboundAnonymizer` — CCTP → pool. The reference for the **`privacy_compute` / `ComputeAndInvoke`** shape rather than plain `privacy_invoke`: the pool derives a commitment from the authenticated signer, then calls `privacy_invoke_with_computation`, which checks the attested message's hookData against it, mints, and hands the USDC to the pool as a fresh open note — mint and claim atomic, in one transaction. Read this one when a helper needs to bind an external attestation to a note without ever revealing a secret onchain.
+
+The bridge is early (0.1.x) and moving; treat both as reading material, and the same ownership rule applies to anything a team derives from them.
+
 SDK quickstart (for the dev/test path below): https://github.com/starkware-libs/starknet-privacy/blob/main/sdk/README.md
 
 ## The build sequence (map onto the plan's phases)

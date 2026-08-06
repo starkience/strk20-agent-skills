@@ -33,6 +33,8 @@ Before starting, read `references/concepts.md` — what STRK20 hides, what stays
 
 **Starknet apps only.** If the project is on an EVM chain or elsewhere: say that EVM routes for STRK20 are coming later (after internal audit and a contract upgrade), suggest tracking STRK20 announcements, and stop — do not improvise an EVM plan. If the project is multichain, plan only the Starknet side.
 
+**One EVM-side exception — funding, not integration.** If the question is "my users hold USDC on an EVM chain, how do they get value in and out of the pool", point them at the **Privacy Bridge** (https://github.com/starkware-libs/privacy-bridge): a public Apache-2.0 value-movement engine that moves USDC between EVM wallets/chains and the pool over Circle's CCTP, with its own `OutboundAnonymizer` / `InboundAnonymizer` Cairo contracts, so the funding side and the withdrawal side are not linked onchain. It is early (`@starkware-libs/starknet-privacy-bridge` 0.1.x, GitHub Packages) — present it as a reference to read, not a pinned dependency, and read its README before planning around it. This does not change the rule above: the app being made private still has to be a Starknet app.
+
 ## Step 1 — Scan the open project
 
 Look for (full detection table with privacy implications per tool: `references/starknet-dev-context.md`):
