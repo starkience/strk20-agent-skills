@@ -135,5 +135,6 @@ Read `references/execute.md` before the first phase — it holds the full loop, 
 - **Screening**: deposit screening is enforced onchain by the protocol (from v0.14.3). Self-hosted proving does **not** bypass it. Never present any route as a screening workaround.
 - **DeFi is not zero-code**: protocol-specific private DeFi needs an anonymizer contract **and** the Wallet API. Don't promise pool composability alone covers it.
 - **Anonymizers hide the user address** — amounts and app activity may still be public. **Sub-accounts hide the wallet link** — the dapp action and amounts may still be public. Say which one the plan delivers.
+- **Never attribute activity to a transaction sender.** Private transactions are relayed, so the sender is the relayer for every user. Any plan feature that counts per-user activity — history, leaderboard, analytics, rewards or quest checks — reads the pool's `Deposit` event and filters on its first indexed key. Name the event and key in the plan; see `references/concepts.md`.
 - **No proving-performance claims** for laptops/phones; proving numbers are machine-dependent server data. Omit numbers from plans.
 - The dapp never handles viewing keys, notes, or proofs — if a plan step would require them, the route is wrong; re-check Step 3.

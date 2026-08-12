@@ -24,12 +24,37 @@ Every plan must include a version of this table, adapted to the app's flows:
 | Transfer amounts and token type | The fact that an address interacted with the pool |
 | Which notes were spent | Timing of pool interactions |
 
-A paymaster can decouple the submitting address from the transaction. Additionally, per route:
+A paymaster can decouple the submitting address from the transaction — see "The transaction sender is not the user" below for what that means when reading activity back off the chain. Additionally, per route:
 
 - **Anonymizer contracts** hide the *user's address* in a DeFi action; the amounts and the app activity itself may still be public.
 - **Private sub-accounts** (upcoming) hide the *public onchain link* between a user's main wallet and the account acting; the dapp action and amounts at the dapp may still be public.
 
 Never let a plan imply more privacy than the route actually delivers.
+
+## The transaction sender is not the user — attribute from the event
+
+Private transactions reach the chain through a relayer, not the user's account.
+That is the point: if the user submitted, the chain would name exactly who
+called the pool. So the `sender` on a private transaction is the relayer's
+account — the same one, for everybody, with a very high nonce.
+
+Any code that answers "what did this user do" must therefore read the pool's
+events, never the transaction envelope. The depositing account is the **first
+indexed key (topic1) on the pool's `Deposit` event**; filter on that.
+
+Two queries look right and are silently wrong:
+
+- `transactions where sender == the user's wallet` → always empty.
+- grouping activity by `sender` → every shield attributed to one address, so the
+  data reads as if a single whale made every deposit.
+
+Neither throws, so the team debugs the indexer, the block range and the RPC for
+hours before questioning the field. On a transparent chain `sender` does mean
+"the person"; here it structurally cannot.
+
+This matters whenever a plan includes a leaderboard, a transaction history, an
+analytics panel, a rewards or quest check, or anything else that counts
+per-user activity. Say in the plan which event and which key the feature reads.
 
 ## Open notes carry public amounts
 
