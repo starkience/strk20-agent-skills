@@ -1,5 +1,23 @@
 # STRK20 Agent Skills
 
+> [!IMPORTANT]
+> **Superseded by [`welttowelt/strk20-skills`](https://github.com/welttowelt/strk20-skills).**
+> That repo is now the recommended STRK20 agent skill, and the one listed on
+> [strk20-by-example.org/agent-skill](https://strk20-by-example.org/agent-skill)
+> and in [Awesome STRK20](https://github.com/Akashneelesh/awesome-strk20).
+>
+> ```sh
+> npx skills add welttowelt/strk20-skills
+> ```
+>
+> **The two are not the same shape — read this before switching.** It ships four
+> *knowledge* skills (concepts and route choice, Wallet API, anonymizer
+> contracts, Privacy SDK) that fire on their own when a task touches STRK20.
+> It does **not** scan your repo, interview you, write
+> `STRK20_INTEGRATION_PLAN.md`, or execute a plan phase by phase with wallet
+> checks at each boundary. If you rely on that planner workflow, keep using
+> this repo — it still works.
+
 Agent skills for integrating [STRK20 privacy](https://eprint.iacr.org/2026/474) — the live-on-mainnet privacy pool for any ERC-20 on Starknet — into your project. Works with Claude Code, Codex, Cursor, and any agent supported by the [skills CLI](https://skills.sh).
 
 ## Install
